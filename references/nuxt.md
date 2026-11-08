@@ -9,4 +9,5 @@ Issus d'audits réels. Ce sont des pistes à vérifier, pas des constats à reco
 - **Compression :** `nitro.compressPublicAssets` ne couvre que les fichiers statiques. Le HTML dépend du proxy.
 - **Local :** sans `NUXT_SITE_URL` et `NUXT_PUBLIC_I18N_BASE_URL` alignés sur l'URL testée, `nuxt-site-config` écrit une erreur console qui baisse Best Practices.
 - **i18n :** les traductions servies en texte brut par `/_i18n/` exigent le compilateur de messages : n'active pas `dropMessageCompiler` à l'aveugle.
+- **Google Analytics :** identifiant dans `runtimeConfig.public` (variable `NUXT_PUBLIC_...`), bandeau de consentement monté dans le layout, CSP de `nuxt-security` étendue. Vérifie après acceptation que la balise injectée porte le nonce.
 - **Dépendances :** `depcheck` signale à tort les modules listés dans `nuxt.config`.

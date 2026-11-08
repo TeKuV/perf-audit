@@ -95,6 +95,24 @@ Lis d'abord les chiffres. Sur quelques dizaines de lignes, PostgreSQL préfère 
 **Dépendances inutilisées**
 - Vérifier : `npx --yes depcheck --json`, puis confirme chaque résultat à la main. Les modules déclarés dans la configuration (Nuxt, Vite, Laravel) sortent comme faux positifs. Côté PHP, cherche les usages dans `app`, `config`, `routes`, `resources`.
 
+## Google Analytics
+
+Point toujours vérifié, même s'il n'est pas dans la liste demandée.
+
+**Vérifier**
+- Code : `grep -rniE "gtag|googletagmanager|G-[A-Z0-9]{6,}|GTM-|nuxt-gtag|@next/third-parties|vue-gtag|ga4" --exclude-dir={node_modules,.nuxt,.output,dist,vendor}` et les variables d'environnement (`.env.example`, configuration du déploiement).
+- Site déployé : `curl -s <origine>/ | grep -oE "G-[A-Z0-9]{6,}|GTM-[A-Z0-9]+"`. Si un bandeau de consentement bloque le chargement, l'absence dans le HTML ne prouve rien : accepte le bandeau dans un navigateur et regarde dans l'onglet réseau si `gtag/js` se charge et si des requêtes partent vers `google-analytics.com/g/collect` avec le bon identifiant.
+- Verdicts : **Déjà en place** (identifiant observé dans une requête de collecte), **Présent mais inactif** (code sans identifiant de production, ou identifiant absent du déploiement), **Absent**.
+
+**Si absent : l'installer** (sauf en audit sans modification, où le verdict suffit)
+- Identifiant de mesure : cherche-le dans le projet, la configuration et le travail récent. Sinon, demande-le à l'utilisateur ; s'il n'existe pas, la création de la propriété GA4 et du flux web est une **décision requise** (compte externe). N'invente jamais d'identifiant et ne réutilise pas celui d'un autre site.
+- Lis l'identifiant depuis une variable d'environnement publique, documentée dans `.env.example`. Sans valeur, rien ne se charge.
+- Préfère le module du framework (`nuxt-gtag`, `@next/third-parties/google`) ou la balise `gtag.js` officielle à du code maison.
+- Consentement : ne charge `gtag.js` qu'après acceptation dans un bandeau (RGPD), avec un lien qui le rouvre (pied de page). Au refus ou au retrait : `window['ga-disable-<ID>'] = true` avant de supprimer les cookies `_ga*`, sinon gtag les recrée.
+- Performance : chargement `async` après consentement, jamais bloquant. Mesure avant/après comme le reste (étape 5) : GA ajoute environ 150 Ko de JS et peut monter le TBT.
+- CSP : ajoute `https://www.googletagmanager.com` à `script-src`, `https://*.google-analytics.com https://*.googletagmanager.com` à `img-src` et `connect-src`. Avec une CSP à nonce, la balise injectée doit porter le nonce.
+- Vérifier dans un navigateur, sur le build de production avec un identifiant de test : aucune requête Google avant consentement, `gtag/js` et `g/collect` après acceptation, cookies `_ga` supprimés et plus aucune collecte après refus.
+
 ## Lighthouse
 
 - Sous Windows, le Chrome installé échoue souvent avec `NO_FCP` ou `NO_NAVSTART`. Le script utilise en priorité le Chromium sans interface de Playwright.

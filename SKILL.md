@@ -1,6 +1,6 @@
 ---
 name: perf-audit
-description: Audit et optimisation des performances d'une application web, fondés sur des mesures, avec un verdict prouvé pour chaque point (cache, CDN, load balancer, index, N+1, pooling, pagination, images, lazy loading, squelettes, debounce, code splitting, minification, compression, Lighthouse, dépendances inutilisées). À utiliser dès que l'utilisateur demande d'optimiser, d'accélérer ou d'auditer un site ou une application, donne une liste d'optimisations à appliquer, parle de Lighthouse, Core Web Vitals, LCP, TBT, temps de chargement, poids des pages, requêtes lentes ou montée en charge, ou veut savoir si une optimisation a vraiment servi. Use for any request to optimize, speed up or audit web performance, even if the user only pastes a checklist.
+description: Audit et optimisation des performances d'une application web, fondés sur des mesures, avec un verdict prouvé pour chaque point (cache, CDN, load balancer, index, N+1, pooling, pagination, images, lazy loading, squelettes, debounce, code splitting, minification, compression, Lighthouse, dépendances inutilisées), plus la vérification et, si besoin, l'installation de Google Analytics. À utiliser dès que l'utilisateur demande d'optimiser, d'accélérer ou d'auditer un site ou une application, donne une liste d'optimisations à appliquer, parle de Lighthouse, Core Web Vitals, LCP, TBT, temps de chargement, poids des pages, requêtes lentes ou montée en charge, ou veut savoir si une optimisation a vraiment servi. Use for any request to optimize, speed up or audit web performance, even if the user only pastes a checklist.
 ---
 
 # Audit de performance
@@ -39,6 +39,8 @@ Chaque point reçoit un verdict et une preuve (mesure ou `fichier:ligne`) :
 - **Inutile ici** : avec le chiffre qui le montre et le seuil à partir duquel ça changerait.
 - **Non mesuré** : le code ne permet pas de conclure ; indique la commande ou la requête qui trancherait.
 - **Non fait, décision requise** : infrastructure, coût, compte externe ou changement de DNS.
+
+Ajoute toujours le point **Google Analytics**, même s'il n'est pas demandé : vérifie si le site y est connecté (section « Google Analytics » de la grille). S'il ne l'est pas, installe-le à l'étape 4 (hors audit sans modification), derrière un bandeau de consentement ; sans identifiant de mesure connu, demande-le plutôt que d'en inventer un.
 
 Quand une liste demande un point inutile, explique-le et propose de le faire quand même : la décision revient à l'utilisateur. Une demande explicite maintenue après explication se réalise.
 
