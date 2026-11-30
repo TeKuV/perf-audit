@@ -22,7 +22,7 @@ Trois modes : optimiser, auditer sans modifier, ou auditer sans rien exécuter.
 2. **Mesurer avant de modifier**, sur un build de production.
 3. **Rendre un verdict** sur chaque point : à faire, déjà en place, inutile ici, non mesuré, ou décision requise.
 4. **Implémenter le plus rentable**, avec le plus petit changement possible.
-5. **Prouver le résultat** : versions comparées en alternance, sur plusieurs passes.
+5. **Prouver le résultat** : versions comparées en alternance, sur plusieurs passes, et toute dégradation rejouée sur la base avant d'être mise sur le dos du changement.
 6. **Rendre compte**, avec les limites de la méthode et ce qui n'a pas été vérifié.
 
 La grille couvre cache, CDN, load balancer, index, N+1, pool de connexions, pagination, images, lazy loading, squelettes, debounce, découpage du code, minification, compression, Lighthouse et dépendances inutilisées. Des fiches détaillent les pièges de Laravel et de Nuxt.
