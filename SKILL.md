@@ -1,6 +1,6 @@
 ---
 name: perf-audit
-description: Audit et optimisation des performances d'une application web, fondés sur des mesures, avec un verdict prouvé pour chaque point (cache, CDN, load balancer, index, N+1, pooling, pagination, images, lazy loading, squelettes, debounce, code splitting, minification, compression, Lighthouse, dépendances inutilisées), plus la vérification et, si besoin, l'installation de Google Analytics. À utiliser dès que l'utilisateur demande d'optimiser, d'accélérer ou d'auditer un site ou une application, donne une liste d'optimisations à appliquer, parle de Lighthouse, Core Web Vitals, LCP, TBT, temps de chargement, poids des pages, requêtes lentes ou montée en charge, ou veut savoir si une optimisation a vraiment servi. Use for any request to optimize, speed up or audit web performance, even if the user only pastes a checklist.
+description: Audit et optimisation des performances d'une application web, fondés sur des mesures, avec un verdict prouvé pour chaque point (cache, CDN, load balancer, index, N+1, pooling, pagination, images, lazy loading, squelettes, debounce, code splitting, minification, compression, Lighthouse, dépendances inutilisées), plus la vérification et, si besoin, l'installation de Google Analytics. À utiliser dès que l'utilisateur demande d'optimiser, d'accélérer ou d'auditer un site ou une application, donne une liste d'optimisations à appliquer, parle de Lighthouse, Core Web Vitals, LCP, TBT, temps de chargement, poids des pages, requêtes lentes ou montée en charge, ou veut savoir si une optimisation a vraiment servi ou si une régression, un test rouge ou une CI en échec vient bien de son changement. Use for any request to optimize, speed up or audit web performance, even if the user only pastes a checklist.
 ---
 
 # Audit de performance
@@ -55,6 +55,18 @@ Commence par ce que les mesures désignent, et fais le plus petit changement qui
 3. Compare d'abord les grandeurs stables (poids, requêtes, doublons), puis les médianes. Un écart de score à l'intérieur de la dispersion n'est pas un gain ni une régression.
 
 Compte environ 1 minute par audit (pages x versions x passes) : lance le script en arrière-plan. Ferme les onglets et tâches lourdes pendant la mesure.
+
+**Une dégradation n'est pas forcément la tienne.** Avant d'attribuer à ton changement une mesure qui empire, un test qui casse ou une CI rouge, rejoue-les sur la base :
+
+1. Commite ton travail, puis `git checkout --detach origin/<base>` dans la même copie : les dépendances déjà installées restent utilisables, rien à réinstaller.
+2. Relance exactement la même commande, sur un échantillon suffisant pour conclure.
+3. Reviens sur ta branche, et vérifie que l'arbre est propre et le HEAD intact.
+
+Si la base échoue pareil, le problème préexiste : dis-le, nomme les fichiers concernés, et ne le corrige pas dans cette branche sans que l'utilisateur le demande. S'il n'apparaît que sur ta branche, il est à toi. Tant que tu n'as pas fait cette comparaison, tu n'as pas de verdict, seulement une présomption : « aucun échec n'est dans les fichiers que j'ai touchés » n'en est pas une preuve.
+
+Avant même d'en arriver là, sépare « la commande a échoué » de « elle n'a pas tourné » :
+- Un job de CI terminé en quelques secondes sans aucune étape exécutée est un échec d'infrastructure (facturation, quota, runner indisponible), pas un échec de code : lis son annotation avant de toucher une ligne, et ne pousse pas de commit pour « réparer » ça.
+- Le code de sortie doit être celui de l'outil, pas celui du dernier `echo` ni de l'enveloppe qui l'a lancé en arrière-plan. Fie-toi à sa ligne de bilan (« X failed, Y passed ») et compte les échecs toi-même.
 
 Teste ensuite dans un navigateur ce que `curl` ne voit pas (voir « Vérifications navigateur » dans la grille).
 
